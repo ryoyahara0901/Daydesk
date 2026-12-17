@@ -35,6 +35,6 @@ appImage:
 npmRebuild: false
 publish:
   provider: github
-  owner: tq1mq1-0901
-  repo: task-holder-electron
+  owner: ryoyahara0901
+  repo: task-holder
   releaseType: release
