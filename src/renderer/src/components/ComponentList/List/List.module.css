@@ -1,5 +1,6 @@
 .lists {
   display: flex;
   flex: 1;
-  border-left: 1px solid var(--standard-border-color);
+  min-width: 0;
+  border-left: 1px solid var(--line);
 }

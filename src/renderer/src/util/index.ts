@@ -1,6 +1,9 @@
 import type React from 'react'
 import type { AddTemplateSchdl, DateData, DspSchdl } from '../types'
 
+/** 1日(またはテンプレート1つ)に登録できるTodoの上限 */
+export const TODO_LIMIT = 15
+
 export const timeArr = Array.from({ length: 24 }, (_, i) => `${i}:00`)
 
 export function createPrevMonthDates(dateObj: Date): DateData[] {
@@ -270,4 +273,62 @@ export function checkTimeConflict(
   }
 
   return isConflict
+}
+
+const weekdays = ['日', '月', '火', '水', '木', '金', '土']
+
+export function createWeekdayStr(date: Date): string {
+  return weekdays[date.getDay()]
+}
+
+export function createLongDateStr(date: Date): string {
+  return `${date.getMonth() + 1}月${date.getDate()}日 ${createWeekdayStr(date)}曜日`
+}
+
+export function createDurationStr(durationMin: number): string {
+  if (durationMin === 0) return '0m'
+
+  const hour = Math.floor(durationMin / 60)
+  const min = durationMin % 60
+  return [hour > 0 && `${hour}h`, min > 0 && `${min}m`].filter(Boolean).join(' ')
+}
+
+/** 手入力された時刻(14:30, 1430, 930, 9 など。全角も可)をフォーム用のDateにする。読み取れなければnull */
+export function parseTimeInput(text: string): Date | null {
+  const match = text
+    .normalize('NFKC')
+    .trim()
+    .match(/^(\d{1,2})(?::?(\d{2}))?$/)
+  if (!match) return null
+
+  const hour = Number(match[1])
+  const min = Number(match[2] ?? 0)
+  if (hour > 23 || min > 59) return null
+  return new Date(Date.UTC(2004, 8, 1, hour, min))
+}
+
+export const colorLabels: Record<string, string> = {
+  red: '赤',
+  blue: '青',
+  green: '緑',
+  yellow: '黄',
+  pink: 'ピンク',
+  skyblue: '水色',
+  purple: '紫',
+  orange: 'オレンジ',
+  brown: '茶',
+  gray: 'グレー'
+}
+
+/** 予定を追加・変更したときに、ほかの予定(前日から続くもの、翌日のものも含む)と時間が重なるか */
+export function hasScheduleConflict(newSchdl: DspSchdl, schdls: DspSchdl[]): boolean {
+  const others = schdls.filter((schdl) => schdl.id !== newSchdl.id)
+  const date = new Date(`${newSchdl.date}T00:00`)
+  const nextDate = new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1)
+
+  return checkTimeConflict(
+    newSchdl,
+    createDisplaySchedules(others, date),
+    createDisplaySchedules(others, nextDate)
+  )
 }

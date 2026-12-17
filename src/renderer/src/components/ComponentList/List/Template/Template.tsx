@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import type { AddSchedule, AddTask, AddTemplate, AddTodo, ConfirmTexts } from '../../../../types'
-import styles from './Template.module.css'
+import { Icon } from '../../../common/Icon/Icon'
+import { Panel } from '../Panel/Panel'
 import { Form } from './Form/Form'
 import { ListItem } from './ListItem/ListItem'
-import { TrushCan } from '../TrushCan/TrushCan'
 
 interface Props {
   addTemplates: AddTemplate[]
@@ -34,39 +34,39 @@ export const Template = (props: Props): React.JSX.Element => {
   ))
 
   return (
-    <section className={styles.container}>
-      <section className={styles.templateSec}>
-        <section className={styles.head}>
-          <p className={styles.headTitle}>
-            <span className={styles.symbol}>📋</span>
-            <span className={styles.title}>Template</span>
-          </p>
-          <button className={styles.formBtn} onClick={() => setIsTemplateAddable(true)}>
-            +
+    <>
+      <Panel
+        form={
+          <button
+            type="button"
+            className="btn btnPrimary"
+            onClick={() => setIsTemplateAddable(true)}
+          >
+            <Icon name="plus" />
+            テンプレートを作る
           </button>
-          {isTemplateAddable && (
-            <Form
-              key={modifiedTemplate ? modifiedTemplate.id : 'new'}
-              setIsTemplateAddable={setIsTemplateAddable}
-              addTodos={addTodos}
-              addSchedules={addSchedules}
-              addTasks={addTasks}
-              addTemplates={addTemplates}
-              setAddTemplates={setAddTemplates}
-              modifiedTemplate={modifiedTemplate}
-              setModifiedTemplate={setModifiedTemplate}
-              confirm={confirm}
-            />
-          )}
-        </section>
-        <ul className={styles.templates}>{templateItems}</ul>
-      </section>
-      <TrushCan
+        }
         MIMEType={MIMEType}
         lists={addTemplates}
         setter={setAddTemplates}
         confirm={confirm}
-      />
-    </section>
+      >
+        {templateItems}
+      </Panel>
+      {isTemplateAddable && (
+        <Form
+          key={modifiedTemplate ? modifiedTemplate.id : 'new'}
+          setIsTemplateAddable={setIsTemplateAddable}
+          addTodos={addTodos}
+          addSchedules={addSchedules}
+          addTasks={addTasks}
+          addTemplates={addTemplates}
+          setAddTemplates={setAddTemplates}
+          modifiedTemplate={modifiedTemplate}
+          setModifiedTemplate={setModifiedTemplate}
+          confirm={confirm}
+        />
+      )}
+    </>
   )
 }

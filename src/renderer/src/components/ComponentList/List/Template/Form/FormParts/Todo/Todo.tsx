@@ -5,10 +5,12 @@ import type {
   ConfirmTexts
 } from '../../../../../../../types'
 import {
+  TODO_LIMIT,
   checkTimeConflict,
   convertTimeStrIntoDurationMin,
   createDisplayTimeStr
 } from '../../../../../../../util'
+import { Icon } from '../../../../../../common/Icon/Icon'
 import styles from './Todo.module.css'
 
 interface Props {
@@ -67,8 +69,13 @@ export const Todo = (props: Props): React.JSX.Element => {
     return (
       <li key={todo.id} className={styles.todo}>
         <span className={styles.todoTitle}>{todo.title}</span>
-        <button type="button" className={styles.todoDelBtn} onClick={handleTodoDelBtn}>
-          x
+        <button
+          type="button"
+          className="btnIcon"
+          aria-label={`「${todo.title}」を削除`}
+          onClick={handleTodoDelBtn}
+        >
+          <Icon name="close" />
         </button>
       </li>
     )
@@ -90,7 +97,7 @@ export const Todo = (props: Props): React.JSX.Element => {
     if (addTemplateType !== 'template') {
       const data = JSON.parse(e.dataTransfer.getData(`add-template/${addTemplateType}`))
 
-      if (addTemplateTodos.length >= 10) {
+      if (addTemplateTodos.length >= TODO_LIMIT) {
         setTodosLimitError(true)
         return
       }
@@ -168,8 +175,8 @@ export const Todo = (props: Props): React.JSX.Element => {
         if (
           !(await confirm({
             title: '上書き',
-            sentence: `To${'-'}Doリストを上書きしますか？`,
-            note: '(スケジュールは上書きされません。)'
+            sentence: 'スケジュールを上書きしますか？',
+            note: '(Todoリストは上書きされません。)'
           }))
         )
           return
@@ -178,8 +185,8 @@ export const Todo = (props: Props): React.JSX.Element => {
         if (
           !(await confirm({
             title: '上書き',
-            sentence: 'スケジュールを上書きしますか？',
-            note: '(To-Doリストは上書きされません。)'
+            sentence: 'Todoリストを上書きしますか？',
+            note: '(スケジュールは上書きされません。)'
           }))
         )
           return
@@ -200,15 +207,9 @@ export const Todo = (props: Props): React.JSX.Element => {
   }
 
   return (
-    <section
-      className={styles.todoSec}
-      onDragOver={(e) => e.preventDefault()}
-      onDrop={handleDropTodolist}
-    >
-      <p className={styles.title}>
-        <span>✅</span>
-        <span>To-Do</span>
-      </p>
+    <section onDragOver={(e) => e.preventDefault()} onDrop={handleDropTodolist}>
+      <h3>Todo</h3>
+      {todos.length === 0 && <p className={styles.empty}>右からTodoをドラッグ</p>}
       <ul className={styles.todos}>{todos}</ul>
     </section>
   )

@@ -10,7 +10,7 @@ interface Props {
 export const Title = ({ inputValue, setInputValue, inputRef }: Props): React.JSX.Element => {
   return (
     <label className={styles.titleArea}>
-      <span>Title</span>
+      <span className="formTitle requiredAlert">テンプレート名</span>
       <input
         type="text"
         name="NewAddTemplateTitle"

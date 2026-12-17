@@ -1,14 +1,14 @@
 import type { AddSchedule, AddTask, DspSchdl } from '../../../types'
 import {
-  checkTimeConflict,
   createDateFormatStr,
-  createDisplaySchedules,
-  createDisplayTimeStr
+  createDisplayTimeStr,
+  createLongDateStr,
+  hasScheduleConflict
 } from '../../../util'
 import styles from './SchdlForm.module.css'
 import { Text } from './FormParts/Text'
-import { Color } from './FormParts/Color'
-import { Time } from './FormParts/Time'
+import { ColorSwatches } from '../../common/ColorSwatches/ColorSwatches'
+import { TimePicker } from '../../common/TimePicker/TimePicker'
 import { useState } from 'react'
 
 interface Props {
@@ -18,10 +18,13 @@ interface Props {
   colors: string[]
   dspSchdls: DspSchdl[]
   setDspSchdls(schdls: DspSchdl[]): void
+  /** 予定の追加が確定したときに呼ばれる */
+  onAdded?(): void
 }
 
 export const SchdlForm = (props: Props): React.JSX.Element => {
-  const { trgtDate, setIsSchdlAddable, dropedData, colors, dspSchdls, setDspSchdls } = props
+  const { trgtDate, setIsSchdlAddable, dropedData, colors, dspSchdls, setDspSchdls, onAdded } =
+    props
 
   const [title, setTitle] = useState<string>(dropedData!.title)
   const [note, setNote] = useState<string>('')
@@ -57,12 +60,7 @@ export const SchdlForm = (props: Props): React.JSX.Element => {
       isStraddle: false
     }
 
-    const trgtSchdls = createDisplaySchedules(dspSchdls, trgtDate)
-    const nextDateSchdls = createDisplaySchedules(
-      dspSchdls,
-      new Date(trgtDate.getFullYear(), trgtDate.getMonth(), trgtDate.getDate() + 1)
-    )
-    const timeHasError = checkTimeConflict(newSchdl, trgtSchdls, nextDateSchdls)
+    const timeHasError = hasScheduleConflict(newSchdl, dspSchdls)
     if (timeHasError) {
       setTimeError(timeHasError)
       return
@@ -72,6 +70,7 @@ export const SchdlForm = (props: Props): React.JSX.Element => {
 
     const newSchdls = [...dspSchdls, newSchdl]
     setDspSchdls(newSchdls)
+    onAdded?.()
     setIsSchdlAddable(false)
   }
 
@@ -79,42 +78,44 @@ export const SchdlForm = (props: Props): React.JSX.Element => {
     <section>
       <div className="mask" onClick={() => setIsSchdlAddable(false)}></div>
       <form className={`form ${styles.layout}`} onSubmit={handleSubmit}>
-        <p className={styles.date}>{`📅 ${createDateFormatStr(trgtDate)}`}</p>
-        <section className={styles.inputs}>
-          <div>
-            <Text text={title} textSetter={setTitle} isRequired={true} isText={true}>
-              Title
-            </Text>
-          </div>
-          <div>
-            <Text text={note} textSetter={setNote} isRequired={false} isText={false}>
-              Note
-            </Text>
-          </div>
-          <div>
-            <Color trgtColor={color} setTrgtColor={setColor} colors={colors} />
-          </div>
-          <div>
-            <Time
-              startDate={startDate}
-              setStartDate={setStartDate}
-              endDate={endDate}
-              setEndDate={setEndDate}
-              durationStr={durationStr}
-              setDurationStr={setDurationStr}
-            />
-          </div>
+        <h2 className={styles.title}>{createLongDateStr(trgtDate)}に予定を追加</h2>
+        <Text text={title} textSetter={setTitle} isRequired={true} isText={true}>
+          タイトル
+        </Text>
+        <Text text={note} textSetter={setNote} isRequired={false} isText={false}>
+          メモ
+        </Text>
+        <section className={styles.field}>
+          <p className="formTitle">色</p>
+          <ColorSwatches
+            name="schdlFormColor"
+            colors={colors}
+            selected={color}
+            onSelect={setColor}
+          />
         </section>
-        <section className={styles.option}>
+        <section className={styles.field}>
+          <p className="formTitle requiredAlert">時間</p>
+          <TimePicker
+            startDate={startDate}
+            setStartDate={setStartDate}
+            endDate={endDate}
+            setEndDate={setEndDate}
+            durationStr={durationStr}
+            setDurationStr={setDurationStr}
+          />
+        </section>
+        <footer className={styles.footer}>
           <div className={styles.errors}>
-            {durationError && <p className="error">Set a valid duration.</p>}
-            {titleError && <p className="error">Set a valid Title.</p>}
-            {timeError && <p className="error">New Schedule time is in conflict with others.</p>}
+            {titleError && <p className="error">タイトルを入力してください。</p>}
+            {durationError && <p className="error">開始と終了の時間を設定してください。</p>}
+            {timeError && <p className="error">ほかの予定と時間が重なっています。</p>}
           </div>
-          <div className={styles.btns}>
-            <button className={styles.addBtn}>Add</button>
-          </div>
-        </section>
+          <button type="button" className="btn" onClick={() => setIsSchdlAddable(false)}>
+            キャンセル
+          </button>
+          <button className="btn btnPrimary">追加</button>
+        </footer>
       </form>
     </section>
   )

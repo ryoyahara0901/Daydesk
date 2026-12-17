@@ -1,62 +1,96 @@
 .header {
   display: flex;
+  flex: none;
   align-items: center;
-  background: var(--gray-background-color);
-  padding: 0 32px;
-  border-bottom: 1px solid var(--standard-border-color);
-  height: 12.5%;
-  min-height: 50px;
-  overflow: hidden;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.title {
+  margin-right: auto;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 .year {
-  font-size: 2.4rem;
+  margin-left: 12px;
+  font-size: var(--text-m);
+  font-weight: 500;
+  color: var(--ink-mute);
 }
 
-.btnContainers {
+.views {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.view {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-left: auto;
-}
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 9px;
+  color: var(--ink-mute);
+  white-space: nowrap;
 
-.btnContainer {
-  background: #fff;
-  padding: 6px 12px;
-  display: flex;
-  gap: 8px;
-  border-radius: 8px;
-  position: relative;
-}
-
-.containerTitle {
-  position: absolute;
-  top: -16px;
-  left: 0;
-  font-size: var(--small-font-size);
-  border-radius: 2px;
-  padding: 0 4px;
-  font-weight: bold;
-}
-
-.squareBtn {
-  padding: 4px 6px;
-  border-radius: 8px;
-}
-
-.circleBtn {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  text-align: center;
-  line-height: 28px;
-}
-
-.activeBtn {
-  background: var(--gray-background-color);
-  color: var(--standard-font-color);
-  transition: none;
   &:hover {
-    opacity: 1;
+    color: var(--ink);
+  }
+
+  &[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--bg);
+    font-weight: 700;
+  }
+}
+
+.viewIcon {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+}
+
+.schedule {
+  background: var(--kind-schedule);
+  color: var(--bg);
+}
+
+.todo {
+  background: var(--kind-todo);
+  color: var(--bg);
+}
+
+.memo {
+  background: var(--surface-active);
+  color: var(--ink);
+}
+
+.dates {
+  display: flex;
+  gap: 6px;
+}
+
+.listToggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius);
+  color: var(--ink-mute);
+
+  &:hover,
+  &[aria-pressed='true'] {
+    background: var(--surface-active);
+    color: var(--accent);
   }
 }

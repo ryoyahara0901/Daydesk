@@ -1,8 +1,17 @@
 .trashCan {
-  background: var(--gray-background-color);
-  width: 100%;
-  font-size: 1.2rem;
   display: flex;
+  flex: none;
   align-items: center;
-  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px dashed color-mix(in srgb, var(--ink-mute) 60%, transparent);
+  border-radius: var(--radius);
+  color: var(--ink-mute);
+  font-size: var(--text-s);
+}
+
+/* アイコンや文字の上でも、枠全体で受け取る */
+.trashCan > * {
+  pointer-events: none;
 }

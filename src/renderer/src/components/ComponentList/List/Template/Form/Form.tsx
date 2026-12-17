@@ -10,6 +10,7 @@ import {
   type AddTodo,
   ConfirmTexts
 } from '../../../../../types'
+import { TODO_LIMIT } from '../../../../../util'
 import { useState, useRef } from 'react'
 import { Schedule } from './FormParts/Schedule/Schedule'
 import { Title } from './FormParts/Title/Title'
@@ -54,28 +55,28 @@ export const Form = (props: Props): React.JSX.Element => {
       {
         id: crypto.randomUUID(),
         name: nameAttr,
-        textContent: 'To-Do',
+        textContent: 'Todo',
         value: modeValue.todo,
         isChecked: true
       },
       {
         id: crypto.randomUUID(),
         name: nameAttr,
-        textContent: 'Schedule',
+        textContent: '予定',
         value: modeValue.schedule,
         isChecked: false
       },
       {
         id: crypto.randomUUID(),
         name: nameAttr,
-        textContent: 'Task',
+        textContent: 'タスク',
         value: modeValue.task,
         isChecked: false
       },
       {
         id: crypto.randomUUID(),
         name: nameAttr,
-        textContent: 'Template',
+        textContent: 'テンプレート',
         value: modeValue.template,
         isChecked: false
       }
@@ -140,80 +141,74 @@ export const Form = (props: Props): React.JSX.Element => {
   }
 
   return (
-    <section className={styles.container}>
+    <section>
       <div className="mask" onClick={handleClickMask}></div>
       <form className={`form ${styles.layout}`} onSubmit={handleSubmitButton}>
-        <section className={styles.inputs}>
-          <Title inputValue={titleValue} setInputValue={setTitleValue} inputRef={inputRef} />
-          <section className={styles.mainArea}>
-            <p>Template</p>
-            <section className={styles.contents}>
-              <Schedule
-                addTemplateTodos={addTemplateTodos}
-                setAddTemplateTodos={setAddTemplateTodos}
-                addTemplateSchdls={addTemplateSchdls}
-                setAddTemplateSchdls={setAddTemplateSchdls}
-                noteValue={noteValue}
-                startDate={startDate}
-                endDate={endDate}
-                durationStr={durationStr}
-                setDurationError={setDurationError}
-                setTimeConflictError={setTimeConflictError}
-                setTimeStraddleError={setTimeStraddleError}
-                resetAllErrorMessage={resetAllErrorMessage}
-                setTodosLimitError={setTodosLimitError}
-                confirm={confirm}
-              />
-              <Todo
-                addTemplateTodos={addTemplateTodos}
-                setAddTemplateTodos={setAddTemplateTodos}
-                addTemplateSchdls={addTemplateSchdls}
-                setAddTemplateSchdls={setAddTemplateSchdls}
-                noteValue={noteValue}
-                startDate={startDate}
-                endDate={endDate}
-                durationStr={durationStr}
-                setDurationError={setDurationError}
-                setTimeConflictError={setTimeConflictError}
-                setTodosLimitError={setTodosLimitError}
-                setTimeStraddleError={setTimeStraddleError}
-                resetAllErrorMessage={resetAllErrorMessage}
-                confirm={confirm}
-              />
-              <AddList
-                modes={modes}
-                setModes={setModes}
-                addTodos={addTodos}
-                addSchedules={addSchedules}
-                addTasks={addTasks}
-                addTemplates={addTemplates}
-                startDate={startDate}
-                setStartDate={setStartDate}
-                endDate={endDate}
-                setEndDate={setEndDate}
-                durationStr={durationStr}
-                setDurationStr={setDurationStr}
-                noteValue={noteValue}
-                setNoteValue={setNoteValue}
-              />
-            </section>
-          </section>
+        <Title inputValue={titleValue} setInputValue={setTitleValue} inputRef={inputRef} />
+        <section className={styles.contents}>
+          <Schedule
+            addTemplateTodos={addTemplateTodos}
+            setAddTemplateTodos={setAddTemplateTodos}
+            addTemplateSchdls={addTemplateSchdls}
+            setAddTemplateSchdls={setAddTemplateSchdls}
+            noteValue={noteValue}
+            startDate={startDate}
+            endDate={endDate}
+            durationStr={durationStr}
+            setDurationError={setDurationError}
+            setTimeConflictError={setTimeConflictError}
+            setTimeStraddleError={setTimeStraddleError}
+            resetAllErrorMessage={resetAllErrorMessage}
+            setTodosLimitError={setTodosLimitError}
+            confirm={confirm}
+          />
+          <Todo
+            addTemplateTodos={addTemplateTodos}
+            setAddTemplateTodos={setAddTemplateTodos}
+            addTemplateSchdls={addTemplateSchdls}
+            setAddTemplateSchdls={setAddTemplateSchdls}
+            noteValue={noteValue}
+            startDate={startDate}
+            endDate={endDate}
+            durationStr={durationStr}
+            setDurationError={setDurationError}
+            setTimeConflictError={setTimeConflictError}
+            setTodosLimitError={setTodosLimitError}
+            setTimeStraddleError={setTimeStraddleError}
+            resetAllErrorMessage={resetAllErrorMessage}
+            confirm={confirm}
+          />
+          <AddList
+            modes={modes}
+            setModes={setModes}
+            addTodos={addTodos}
+            addSchedules={addSchedules}
+            addTasks={addTasks}
+            addTemplates={addTemplates}
+            startDate={startDate}
+            setStartDate={setStartDate}
+            endDate={endDate}
+            setEndDate={setEndDate}
+            durationStr={durationStr}
+            setDurationStr={setDurationStr}
+            noteValue={noteValue}
+            setNoteValue={setNoteValue}
+          />
         </section>
-        <section className={styles.options}>
+        <footer className={styles.footer}>
           <div className={styles.errors}>
-            {titleError && <p className="error">Input a valid title.</p>}
-            {contentError && <p className="error">Add Schedule or To-Do.</p>}
-            {durationError && <p className="error">Set a valid duration.</p>}
-            {timeConflictError && (
-              <p className="error">New Schedule time is in conflict with others.</p>
-            )}
-            {todosLimitError && <p className="error">Limit of 10 items reached.</p>}
-            {timeStraddleError && (
-              <p className="error">Cannot add a schedule that spans other days.</p>
-            )}
+            {titleError && <p className="error">テンプレート名を入力してください。</p>}
+            {contentError && <p className="error">予定かTodoを追加してください。</p>}
+            {durationError && <p className="error">開始と終了の時間を設定してください。</p>}
+            {timeConflictError && <p className="error">ほかの予定と時間が重なっています。</p>}
+            {todosLimitError && <p className="error">Todoは{TODO_LIMIT}件までです。</p>}
+            {timeStraddleError && <p className="error">日付をまたぐ予定は追加できません。</p>}
           </div>
-          <button className={styles.addBtn}>Add</button>
-        </section>
+          <button type="button" className="btn" onClick={handleClickMask}>
+            キャンセル
+          </button>
+          <button className="btn btnPrimary">{modifiedTemplate ? '保存' : '作成'}</button>
+        </footer>
       </form>
     </section>
   )

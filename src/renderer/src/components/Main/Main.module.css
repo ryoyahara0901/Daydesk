@@ -1,54 +1,34 @@
 .main {
-  min-height: 320px;
-}
-
-.mainShort {
   display: flex;
-  height: 62.5%;
+  flex: 1;
+  min-height: 0;
 }
-
-.mainTall {
-  display: flex;
-  height: 87.5%;
-}
-
-/* メイン左 */
 
 .left {
   flex: 1;
-  min-width: 390px;
-  display: flex;
+  min-width: 0;
 }
 
 .schedule {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   height: 100%;
-  width: 100%;
-  display: flex;
 }
 
+/* Scheduleコンポーネントの間の線 */
 .schedule > section + section {
-  /* これはScheduleコンポーネント適用 */
-  border-left: 1px solid var(--standard-border-color);
+  border-left: 1px solid var(--line);
 }
 
-.todo {
-  width: 100%;
-}
-
+.todo,
 .memo {
-  width: 100%;
+  height: 100%;
 }
-
-/* メイン右 */
 
 .right {
+  flex: none;
   width: 320px;
-  border-left: 1px solid var(--standard-border-color);
+  padding: 16px 20px;
+  border-left: 1px solid var(--line);
   overflow: auto;
-  position: relative;
-}
-
-.right::-webkit-scrollbar {
-  width: 0;
-  height: 0;
 }

@@ -1,56 +1,26 @@
-.todoSec {
-  width: 20%;
-  min-width: 180px;
-  border-left: 1px solid var(--standard-border-color);
-  display: flex;
-  flex-direction: column;
-}
-
-.title {
-  border-bottom: 1px solid var(--standard-border-color);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 32px;
-}
-
 .todos {
-  flex: 1;
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 16px;
+  gap: 8px;
+  min-height: 0;
   overflow: auto;
-  padding: 16px 4px;
-}
-
-.todos::-webkit-scrollbar {
-  width: 0;
-  height: 0;
 }
 
 .todo {
   display: flex;
   align-items: center;
-  border-bottom: 1px solid var(--standard-border-color);
-  padding: 0 8px 4px;
+  justify-content: space-between;
+  padding: 4px 4px 4px 14px;
+  border-radius: var(--radius);
+  background: var(--surface-raised);
 }
 
 .todoTitle {
-  font-weight: bold;
+  font-weight: 500;
+  overflow-wrap: anywhere;
 }
 
-.todoDelBtn {
-  all: unset;
-  border: 1px solid var(--standard-border-color);
-  padding: 0 8px 2px;
-  border-radius: 6px;
-  margin-left: auto;
-  cursor: pointer;
-  transition:
-    background 0.3s,
-    color 0.3s;
-  &:hover {
-    background: #000;
-    color: #fff;
-  }
+.empty {
+  color: var(--ink-mute);
 }

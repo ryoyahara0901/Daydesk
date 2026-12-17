@@ -1,14 +1,15 @@
 import type { AddAny, ConfirmTexts } from '../../../../types'
+import { Icon } from '../../../common/Icon/Icon'
 import styles from './TrushCan.module.css'
 
-interface Props {
+interface Props<T extends AddAny> {
   MIMEType: string
-  lists: AddAny[]
-  setter(lists: AddAny[]): void
+  lists: T[]
+  setter(lists: T[]): void
   confirm(texts: ConfirmTexts): Promise<boolean>
 }
 
-export const TrushCan = (props: Props): React.JSX.Element => {
+export const TrushCan = <T extends AddAny>(props: Props<T>): React.JSX.Element => {
   const { MIMEType, lists, setter, confirm } = props
 
   const handleDropTrashCan = async (e: React.DragEvent<HTMLDivElement>): Promise<void> => {
@@ -33,8 +34,8 @@ export const TrushCan = (props: Props): React.JSX.Element => {
       onDragOver={(e) => e.preventDefault()}
       onDrop={handleDropTrashCan}
     >
-      <div className={styles.shadow}></div>
-      🗑️
+      <Icon name="trash" />
+      ここにドロップ
     </div>
   )
 }

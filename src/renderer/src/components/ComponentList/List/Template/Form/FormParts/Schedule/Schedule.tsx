@@ -5,6 +5,7 @@ import type {
   ConfirmTexts
 } from '../../../../../../../types'
 import {
+  TODO_LIMIT,
   checkTimeConflict,
   convertTimeStrIntoDurationMin,
   createDisplayTimeStr
@@ -99,7 +100,7 @@ export const Schedule = (props: Props): React.JSX.Element => {
       }
 
       if (addTemplateType === 'task') {
-        if (addTemplateTodos.length >= 10) {
+        if (addTemplateTodos.length >= TODO_LIMIT) {
           setTodosLimitError(true)
           return
         }
@@ -137,8 +138,8 @@ export const Schedule = (props: Props): React.JSX.Element => {
         if (
           !(await confirm({
             title: '上書き',
-            sentence: `To${'-'}Doリストを上書きしますか？`,
-            note: '(スケジュールは上書きされません。)'
+            sentence: 'スケジュールを上書きしますか？',
+            note: '(Todoリストは上書きされません。)'
           }))
         )
           return
@@ -147,8 +148,8 @@ export const Schedule = (props: Props): React.JSX.Element => {
         if (
           !(await confirm({
             title: '上書き',
-            sentence: 'スケジュールを上書きしますか？',
-            note: '(To-Doリストは上書きされません。)'
+            sentence: 'Todoリストを上書きしますか？',
+            note: '(スケジュールは上書きされません。)'
           }))
         )
           return
@@ -169,15 +170,9 @@ export const Schedule = (props: Props): React.JSX.Element => {
   }
 
   return (
-    <section
-      className={styles.schdl}
-      onDragOver={(e) => e.preventDefault()}
-      onDrop={handleDropSchdl}
-    >
-      <p className={styles.title}>
-        <span>🔔</span>
-        <span>Schedule</span>
-      </p>
+    <section onDragOver={(e) => e.preventDefault()} onDrop={handleDropSchdl}>
+      <h3>予定</h3>
+      {schdlItems.length === 0 && <p className={styles.empty}>右から予定をドラッグ</p>}
       <ul className={styles.items}>{schdlItems}</ul>
     </section>
   )

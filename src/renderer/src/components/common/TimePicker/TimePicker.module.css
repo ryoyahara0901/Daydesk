@@ -1,0 +1,84 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.times {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.time {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-size: var(--text-s);
+  color: var(--ink-mute);
+  cursor: text;
+
+  & input[type='text'] {
+    width: 56px;
+    height: auto;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.isOperated {
+  border-color: var(--accent);
+
+  & input[type='text'] {
+    color: var(--accent);
+  }
+}
+
+.time:focus-within {
+  outline: 1px solid var(--accent);
+}
+
+.duration {
+  margin-left: 4px;
+  color: var(--ink-mute);
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.step {
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tint) 22%, var(--bg));
+  color: var(--tint);
+  font-size: var(--text-s);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  &:hover {
+    background: color-mix(in srgb, var(--tint) 38%, var(--bg));
+  }
+}
+
+.minus {
+  --tint: var(--orange);
+}
+
+.plus {
+  --tint: var(--skyblue);
+}

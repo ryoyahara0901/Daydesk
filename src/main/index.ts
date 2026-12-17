@@ -9,8 +9,13 @@ function createWindow(): void {
     // 初期値は800x600(width x height)、下記はひな形の標準
     width: 900,
     height: 670,
+    // これより小さくすると画面が潰れるため、下限を決める(App.cssの#rootの最小サイズと対応)
+    minWidth: 900,
+    minHeight: 670,
     show: false,
     autoHideMenuBar: true,
+    // 描画前に白く光らないよう、アプリの背景色(App.cssの--bg)に合わせる
+    backgroundColor: '#12211d',
     ...(process.platform === 'linux' ? { icon } : {}),
     // webPreferences -> コードの中身の権限、制限
     // preload -> urlは「ビルド後」のものを指定

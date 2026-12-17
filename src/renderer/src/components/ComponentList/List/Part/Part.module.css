@@ -1,0 +1,32 @@
+.part {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius);
+  font-weight: 500;
+}
+
+.part:global(.raised) {
+  --tint: var(--c, var(--ink-mute));
+
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+/* クリックで詳細が開く部品 */
+.clickable:global(.raised):not(:active) {
+  cursor: pointer;
+}
+
+.dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--c);
+}

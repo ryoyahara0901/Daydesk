@@ -13,56 +13,32 @@ export const MemoArea = ({ trgtDate, memos, setMemos }: Props): React.JSX.Elemen
   const trgtDateStr = createDateFormatStr(trgtDate)
 
   const [memo, setMemo] = useState(memos.find((el) => el.date === trgtDateStr)?.memo ?? '')
-  const [canSave, setCanSave] = useState(false)
 
-  const prevMemo = memos.find((el) => el.date === trgtDateStr)?.memo ?? ''
-  const title = `${trgtDate.getMonth() + 1}/${trgtDate.getDate()}'s MEMO`
+  const dateStr = `${trgtDate.getMonth() + 1}/${trgtDate.getDate()}`
 
+  // 日付や画面を切り替えても消えないよう、入力のたびに保存する
   const handleInputMemo = (e: React.InputEvent<HTMLTextAreaElement>): void => {
     const inputValue = e.currentTarget.value
-    inputValue.trim() === prevMemo.trim() ? setCanSave(false) : setCanSave(true)
     setMemo(inputValue)
-  }
 
-  const handleClickSave = (): void => {
-    setCanSave(false)
-
-    let newMemoId
-    const newMemos = memos.filter((el) => {
-      if (el.date === trgtDateStr) newMemoId = el.id
-      return el.date !== trgtDateStr && el.memo.trim() !== ''
-    })
-
-    if (memo.trim() !== '') {
-      newMemos.push({
-        id: newMemoId ?? crypto.randomUUID(),
-        date: trgtDateStr,
-        memo: memo
-      })
-    }
+    const id = memos.find((el) => el.date === trgtDateStr)?.id ?? crypto.randomUUID()
+    const newMemos = memos.filter((el) => el.date !== trgtDateStr)
+    if (inputValue.trim() !== '') newMemos.push({ id, date: trgtDateStr, memo: inputValue })
     setMemos(newMemos)
   }
 
   return (
     <section className={styles.container}>
-      <section className={styles.header}>
-        <p className={styles.title}>{title}</p>
-      </section>
-      <section className={styles.memoContainer}>
-        <textarea
-          className={styles.memo}
-          name="dailyMemo"
-          maxLength={500}
-          value={memo}
-          onInput={handleInputMemo}
-          spellCheck={false}
-        ></textarea>
-      </section>
-      <section className={styles.btns}>
-        <button disabled={!canSave} className={styles.saveBtn} onClick={handleClickSave}>
-          Save
-        </button>
-      </section>
+      <h2 className={styles.title}>{dateStr}</h2>
+      <textarea
+        className={styles.memo}
+        name="dailyMemo"
+        aria-label={`${dateStr}のメモ`}
+        maxLength={500}
+        value={memo}
+        onInput={handleInputMemo}
+        spellCheck={false}
+      ></textarea>
     </section>
   )
 }

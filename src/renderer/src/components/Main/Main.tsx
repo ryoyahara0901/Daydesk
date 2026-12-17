@@ -24,7 +24,6 @@ interface Props {
   setDspTodos(todos: DspTodo[]): void
   dspSchdls: DspSchdl[]
   setDspSchdls(schedules: DspSchdl[]): void
-  isAddOpen: boolean
   colors: string[]
   memos: Memo[]
   setMemos(memos: Memo[]): void
@@ -42,7 +41,6 @@ export const Main = (props: Props): React.JSX.Element => {
     setDspTodos,
     dspSchdls,
     setDspSchdls,
-    isAddOpen,
     colors,
     memos,
     setMemos,
@@ -59,7 +57,7 @@ export const Main = (props: Props): React.JSX.Element => {
   const trgtDspTodos = dspTodos.filter((todo) => todo.date === createDateFormatStr(trgtDate))
 
   return (
-    <main className={`${styles.main} ${isAddOpen ? styles.mainShort : styles.mainTall}`}>
+    <main className={styles.main}>
       <section className={styles.left}>
         {leftMainState === leftMainStates.schedule && (
           <section className={styles.schedule}>
@@ -76,6 +74,7 @@ export const Main = (props: Props): React.JSX.Element => {
             />
             <Schedule
               key={trgtDate.toDateString()}
+              isSelected
               trgtDate={trgtDate}
               trgtSchdls={trgtDspSchdls}
               dspTodos={dspTodos}

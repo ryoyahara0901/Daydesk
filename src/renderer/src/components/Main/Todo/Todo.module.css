@@ -1,91 +1,77 @@
 .container {
   display: flex;
   flex-direction: column;
+  gap: 12px;
   height: 100%;
-  padding: 0 0 12px;
+  padding: 16px 24px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .date {
-  height: 40px;
-  line-height: 40px;
-  text-align: center;
-  font-weight: bold;
-  font-size: 1.2rem;
-  border-bottom: 1px solid var(--standard-border-color);
+  margin-right: auto;
+  font-size: var(--text-xl);
+  font-weight: 700;
+
+  & > span {
+    margin-left: 12px;
+    font-size: var(--text-m);
+    font-weight: 500;
+    color: var(--ink-mute);
+  }
 }
 
 .todos {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  flex-wrap: wrap;
-  gap: 12px;
-  overflow: hidden;
-  padding: 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  align-content: start;
+  gap: 8px;
+  min-height: 0;
+  overflow: auto;
 }
 
 .todo {
   display: flex;
   align-items: center;
-  width: 40%;
-  height: 40px;
+  padding-right: 6px;
+  border-radius: var(--radius);
+  background: var(--surface);
+
+  &:hover {
+    background: var(--surface-raised);
+  }
 }
 
 .todo > label {
   display: flex;
-  align-items: center;
   flex: 1;
-  gap: 6px;
-  padding: 4px 8px;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 8px 14px;
   cursor: pointer;
-  border-radius: 8px;
-  transition: background 0.3s;
-  &:hover {
-    background: var(--gray-background-color);
-  }
+}
+
+.todo input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
 }
 
 .todoTitle {
-  display: block;
-  font-size: 1rem;
-  font-weight: bold;
-  padding: 0 0 3px;
+  font-size: var(--text-l);
+  font-weight: 500;
+  overflow-wrap: anywhere;
 }
 
-.todoDelBtn {
-  all: unset;
-  border: 1px solid var(--standard-border-color);
-  padding: 0 8px 2px;
-  border-radius: 6px;
-  margin-left: auto;
-  cursor: pointer;
-  transition:
-    background 0.3s,
-    color 0.3s;
-  &:hover {
-    background: #000;
-    color: #fff;
-  }
-}
-
-.options {
-  display: flex;
-  height: 40px;
-  padding: 0 16px;
-}
-
-.btns {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.checkedDelBtn,
-.allDelBtn {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  border: 1px solid var(--standard-border-color);
-  text-align: center;
+.todo input:checked + .todoTitle {
+  color: var(--ink-mute);
+  text-decoration: line-through;
 }

@@ -1,6 +1,6 @@
 import { createPortal } from 'react-dom'
 import type { AddTemplate } from '../../../../../types'
-import styles from './ListItem.module.css'
+import { Part } from '../../Part/Part'
 import { useState } from 'react'
 import { ItemDetail } from './ItemDetail/ItemDetail'
 
@@ -18,14 +18,12 @@ export const ListItem = (props: Props): React.JSX.Element => {
 
   return (
     <li>
-      <div
-        className={`gray gray-container ${styles.template}`}
-        draggable
-        onDragStart={(e) => e.dataTransfer.setData(MIMEType, JSON.stringify(template))}
+      <Part
+        title={template.title}
+        MIMEType={MIMEType}
+        data={template}
         onClick={() => setCanShowDetails(true)}
-      >
-        {template.title}
-      </div>
+      />
       {canShowDetails &&
         createPortal(
           <ItemDetail

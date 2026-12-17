@@ -1,31 +1,10 @@
-.listContainer {
-  flex: 1;
-  overflow: auto;
-}
-
-.listContainer::-webkit-scrollbar {
-  width: 0;
-  height: 0;
-}
-
 .items {
   display: flex;
-  gap: 8px;
-  padding: 8px;
+  flex: 1;
   flex-wrap: wrap;
-}
-
-.item {
-  padding: 2px 6px;
-  border-radius: 8px;
-  transition: opacity 0.3s;
-  cursor: pointer;
-  &:hover {
-    opacity: 0.7;
-  }
-}
-
-.scheduleItem,
-.taskItem {
-  border: none;
+  align-content: start;
+  gap: 12px 10px;
+  min-height: 0;
+  padding-block: 4px 8px;
+  overflow: auto;
 }

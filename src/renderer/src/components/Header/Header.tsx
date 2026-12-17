@@ -1,5 +1,13 @@
 import styles from './Header.module.css'
 import { leftMainStates, type LeftMainState } from '../../types'
+import { createLongDateStr } from '../../util'
+import { Icon } from '../common/Icon/Icon'
+
+const views = [
+  { value: leftMainStates.schedule, icon: 'calendar', label: '予定' },
+  { value: leftMainStates.todo, icon: 'list', label: 'Todo' },
+  { value: leftMainStates.memo, icon: 'pen', label: 'メモ' }
+] as const
 
 interface Props {
   setTrgtMon(date: Date): void
@@ -51,57 +59,47 @@ export const Header = (props: Props): React.JSX.Element => {
 
   return (
     <header className={styles.header}>
-      <p className={styles.year}>{trgtDate.getFullYear()}</p>
-      <section className={styles.btnContainers}>
-        <section className={styles.btnContainer}>
-          <p className={styles.containerTitle}>Task View</p>
+      <h1 className={styles.title}>
+        {createLongDateStr(trgtDate)}
+        <span className={styles.year}>{trgtDate.getFullYear()}年</span>
+      </h1>
+      <div className={styles.views}>
+        {views.map(({ value, icon, label }) => (
           <button
-            className={`${styles.squareBtn} ${leftMainState === leftMainStates.schedule ? styles.activeBtn : ''}`}
-            onClick={() => setLeftMainState(leftMainStates.schedule)}
+            key={value}
+            type="button"
+            className={styles.view}
+            aria-pressed={leftMainState === value}
+            onClick={() => setLeftMainState(value)}
           >
-            🔔
+            <span className={`${styles.viewIcon} ${styles[value]}`}>
+              <Icon name={icon} size={14} />
+            </span>
+            {label}
           </button>
-          <button
-            className={`${styles.squareBtn} ${leftMainState === leftMainStates.todo ? styles.activeBtn : ''}`}
-            onClick={() => setLeftMainState(leftMainStates.todo)}
-          >
-            ✅
-          </button>
-          <button
-            className={`${styles.squareBtn} ${leftMainState === leftMainStates.memo ? styles.activeBtn : ''}`}
-            onClick={() => setLeftMainState(leftMainStates.memo)}
-          >
-            ✍️
-          </button>
-        </section>
-        <section className={styles.btnContainer}>
-          <p className={styles.containerTitle}>Component List</p>
-          <button
-            className={`${styles.squareBtn} ${isAddOpen ? styles.activeBtn : ''}`}
-            onClick={() => setIsAddOpen(true)}
-          >
-            Open
-          </button>
-          <button
-            className={`${styles.squareBtn} ${!isAddOpen ? styles.activeBtn : ''}`}
-            onClick={() => setIsAddOpen(false)}
-          >
-            Close
-          </button>
-        </section>
-        <section className={styles.btnContainer}>
-          <p className={styles.containerTitle}>Date</p>
-          <button className={styles.circleBtn} onClick={handlePrevDateBtn}>
-            &lt;
-          </button>
-          <button className={styles.squareBtn} onClick={handleTodayBtn}>
-            Today
-          </button>
-          <button className={styles.circleBtn} onClick={handleNextDateBtn}>
-            &gt;
-          </button>
-        </section>
-      </section>
+        ))}
+      </div>
+      <div className={styles.dates}>
+        <button type="button" className="btn" aria-label="前の日" onClick={handlePrevDateBtn}>
+          <Icon name="left" />
+        </button>
+        <button type="button" className="btn" onClick={handleTodayBtn}>
+          今日
+        </button>
+        <button type="button" className="btn" aria-label="次の日" onClick={handleNextDateBtn}>
+          <Icon name="right" />
+        </button>
+      </div>
+      <button
+        type="button"
+        className={styles.listToggle}
+        aria-label="部品一覧を表示"
+        title={isAddOpen ? '部品一覧を閉じる' : '部品一覧を開く'}
+        aria-pressed={isAddOpen}
+        onClick={() => setIsAddOpen(!isAddOpen)}
+      >
+        <Icon name="tray" />
+      </button>
     </header>
   )
 }

@@ -9,8 +9,14 @@ import type {
   AddTemplateSchdl,
   ConfirmTexts
 } from '../../../types'
-import { checkTimeConflict, createDateFormatStr, createDisplaySchedules } from '../../../util'
+import {
+  TODO_LIMIT,
+  checkTimeConflict,
+  createDateFormatStr,
+  createDisplaySchedules
+} from '../../../util'
 import styles from './Todo.module.css'
+import { Icon } from '../../common/Icon/Icon'
 import { SchdlForm } from '../SchdlForm/SchdlForm'
 
 interface Props {
@@ -43,6 +49,8 @@ export const Todo = (props: Props): React.JSX.Element => {
 
   const dateStr = `${trgtDate.getMonth() + 1}/${trgtDate.getDate()}`
 
+  const remaining = trgtDspTodos.filter((todo) => !todo.isComplete).length
+
   const switchIsComplete = (id: Id): void => {
     const newTodosForDisplay = dspTodos.map((todo) => {
       if (todo.id === id) {
@@ -62,7 +70,7 @@ export const Todo = (props: Props): React.JSX.Element => {
     if (
       !(await confirm({
         title: '完了',
-        sentence: 'すべてのTo-Doを完了済みにしますか？',
+        sentence: 'すべてのTodoを完了済みにしますか？',
         note: ''
       }))
     )
@@ -78,7 +86,7 @@ export const Todo = (props: Props): React.JSX.Element => {
     if (
       !(await confirm({
         title: '削除',
-        sentence: `すべてのTo${'-'}Doを削除しますか？`,
+        sentence: `すべてのTodoを削除しますか？`,
         note: ''
       }))
     )
@@ -88,7 +96,20 @@ export const Todo = (props: Props): React.JSX.Element => {
     setTodosLimitError(false)
   }
 
-  const handleDropTodo = async (e: React.DragEvent<HTMLUListElement>): Promise<void> => {
+  // タスクのTodoは、予定の追加が確定してから登録する(キャンセル時に残さないため)
+  const addTodoOfTask = (): void => {
+    setDspTodos([
+      ...dspTodos,
+      {
+        id: crypto.randomUUID(),
+        date: createDateFormatStr(trgtDate),
+        title: dropedData!.title,
+        isComplete: false
+      }
+    ])
+  }
+
+  const handleDropTodo = async (e: React.DragEvent<HTMLElement>): Promise<void> => {
     setTodosLimitError(false)
     setStraddleSchdlConflictError(false)
 
@@ -102,8 +123,14 @@ export const Todo = (props: Props): React.JSX.Element => {
 
     if (['todo', 'task'].includes(kind)) {
       const trgtTodos = dspTodos.filter((todo) => todo.date === createDateFormatStr(trgtDate))
-      if (trgtTodos.length >= 10) {
+      if (trgtTodos.length >= TODO_LIMIT) {
         setTodosLimitError(true)
+        return
+      }
+
+      if (kind === 'task') {
+        setDropedData(data)
+        setIsSchdlAddable(true)
         return
       }
 
@@ -116,10 +143,6 @@ export const Todo = (props: Props): React.JSX.Element => {
           isComplete: false
         }
       ])
-    }
-    if (kind === 'task') {
-      setDropedData(data)
-      setIsSchdlAddable(true)
     }
     if (kind === 'template') {
       const dspTodosFromTemplate = data.todo.map((el: AddTemplateTodo) => ({
@@ -158,7 +181,7 @@ export const Todo = (props: Props): React.JSX.Element => {
         if (
           !(await confirm({
             title: '上書き',
-            sentence: `${createDateFormatStr(trgtDate)}のTo${'-'}Doリストを上書きしますか？`,
+            sentence: `${createDateFormatStr(trgtDate)}のTodoリストを上書きしますか？`,
             note: '(スケジュールは上書きされません。)'
           }))
         )
@@ -170,7 +193,7 @@ export const Todo = (props: Props): React.JSX.Element => {
           !(await confirm({
             title: '上書き',
             sentence: `${createDateFormatStr(trgtDate)}のスケジュールを上書きしますか？`,
-            note: '(To-Doは上書きされません。)'
+            note: '(Todoは上書きされません。)'
           }))
         )
           return
@@ -210,41 +233,58 @@ export const Todo = (props: Props): React.JSX.Element => {
         <label>
           <input
             type="checkbox"
-            className={styles.todoCheckbox}
             checked={todo.isComplete}
             onChange={() => switchIsComplete(todo.id)}
           />
           <span className={styles.todoTitle}>{todo.title}</span>
-          <button className={styles.todoDelBtn} onClick={handleDelBtn}>
-            x
-          </button>
         </label>
+        <button
+          type="button"
+          className="btnIcon"
+          aria-label={`「${todo.title}」を削除`}
+          onClick={handleDelBtn}
+        >
+          <Icon name="close" />
+        </button>
       </li>
     )
   })
 
   return (
-    <section className={styles.container}>
-      <p className={styles.date}>{dateStr}</p>
-      <ul className={styles.todos} onDrop={handleDropTodo} onDragOver={(e) => e.preventDefault()}>
-        {todoItems}
-      </ul>
-      <section className={styles.options}>
-        <section>
-          {todosLimitError && <p className="error">Limit of 10 items reached.</p>}
-          {straddleSchdlConflictError && (
-            <p className="error">Conflict with previous day&#x27;s Schedule</p>
-          )}
-        </section>
-        <section className={styles.btns}>
-          <button className={styles.checkedDelBtn} onClick={handleCheckedDelBtn}>
-            ✓
-          </button>
-          <button className={styles.allDelBtn} onClick={handleAllDelBtn}>
-            🗑️
-          </button>
-        </section>
-      </section>
+    <section
+      className={styles.container}
+      onDrop={handleDropTodo}
+      onDragOver={(e) => e.preventDefault()}
+    >
+      <header className={styles.header}>
+        <h2 className={styles.date}>
+          {dateStr}
+          {trgtDspTodos.length > 0 && <span>残り{remaining}件</span>}
+        </h2>
+        <button
+          type="button"
+          className="btn"
+          disabled={remaining === 0}
+          onClick={handleCheckedDelBtn}
+        >
+          <Icon name="check" />
+          すべて完了
+        </button>
+        <button
+          type="button"
+          className="btn"
+          disabled={trgtDspTodos.length === 0}
+          onClick={handleAllDelBtn}
+        >
+          <Icon name="trash" />
+          すべて削除
+        </button>
+      </header>
+      {todosLimitError && <p className="error">Todoは1日{TODO_LIMIT}件までです。</p>}
+      {straddleSchdlConflictError && (
+        <p className="error">前日から続く予定と時間が重なっています。</p>
+      )}
+      <ul className={styles.todos}>{todoItems}</ul>
       {isSchdlAddable && (
         <SchdlForm
           trgtDate={trgtDate}
@@ -253,6 +293,7 @@ export const Todo = (props: Props): React.JSX.Element => {
           colors={colors}
           dspSchdls={dspSchdls}
           setDspSchdls={setDspSchdls}
+          onAdded={addTodoOfTask}
         />
       )}
     </section>

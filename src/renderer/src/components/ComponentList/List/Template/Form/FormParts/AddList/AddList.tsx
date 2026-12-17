@@ -6,11 +6,9 @@ import type {
   AddTemplate,
   AddTodo
 } from '../../../../../../../types'
-import { useEffect } from 'react'
 import { ListContainer } from './ListContainer/ListContainer'
 import { Mode } from './Mode/Mode'
-import { calcFormDurationMinStr } from '../../../../../../../util'
-import { Time } from './Time/Time'
+import { TimePicker } from '../../../../../../common/TimePicker/TimePicker'
 
 interface Props {
   modes: AddMode[]
@@ -47,12 +45,8 @@ export const AddList = (props: Props): React.JSX.Element => {
     setNoteValue
   } = props
 
-  useEffect(() => {
-    calcFormDurationMinStr(startDate, endDate, setDurationStr)
-  }, [startDate, endDate, setDurationStr])
-
   return (
-    <section className={styles.addList}>
+    <section>
       <Mode modes={modes} setModes={setModes} />
       <ListContainer
         modes={modes}
@@ -61,26 +55,26 @@ export const AddList = (props: Props): React.JSX.Element => {
         addTasks={addTasks}
         addTemplates={addTemplates}
       />
-      <section className={styles.noteSec}>
-        <div className={styles.empty}></div>
-        <div className={styles.note}>
-          <p>note</p>
-          <textarea
-            name="temlate-addList-note"
-            value={noteValue}
-            onChange={(e) => setNoteValue(e.currentTarget.value)}
-            maxLength={120}
-            spellCheck={false}
-          ></textarea>
-        </div>
+      <section className={styles.settings}>
+        <p className={styles.hint}>追加する予定の時間とメモ</p>
+        <TimePicker
+          startDate={startDate}
+          setStartDate={setStartDate}
+          endDate={endDate}
+          setEndDate={setEndDate}
+          durationStr={durationStr}
+          setDurationStr={setDurationStr}
+        />
+        <textarea
+          name="temlate-addList-note"
+          aria-label="メモ"
+          placeholder="メモ"
+          value={noteValue}
+          onChange={(e) => setNoteValue(e.currentTarget.value)}
+          maxLength={120}
+          spellCheck={false}
+        ></textarea>
       </section>
-      <Time
-        startDate={startDate}
-        setStartDate={setStartDate}
-        endDate={endDate}
-        setEndDate={setEndDate}
-        durationStr={durationStr}
-      />
     </section>
   )
 }

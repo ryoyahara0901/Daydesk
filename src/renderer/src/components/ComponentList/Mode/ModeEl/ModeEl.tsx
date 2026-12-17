@@ -20,7 +20,7 @@ export const ModeEl = ({ modeData, switchMode, count }: Props): React.JSX.Elemen
           checked={isChecked}
           onChange={() => switchMode(id)}
         />
-        <span className={styles.textContent}>{textContent}</span>
+        <span>{textContent}</span>
         <span className={styles.counter}>{count}</span>
       </label>
     </li>

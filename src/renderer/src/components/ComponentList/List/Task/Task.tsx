@@ -1,7 +1,7 @@
 import type { AddTask, ConfirmTexts } from '../../../../types'
-import styles from './Task.module.css'
-import { Form } from './Form/Form'
-import { TrushCan } from '../TrushCan/TrushCan'
+import { Panel } from '../Panel/Panel'
+import { Part } from '../Part/Part'
+import { TitleColorForm } from '../TitleColorForm/TitleColorForm'
 
 interface Props {
   addTasks: AddTask[]
@@ -13,30 +13,27 @@ interface Props {
 export const Task = ({ addTasks, setAddTasks, colors, confirm }: Props): React.JSX.Element => {
   const MIMEType = 'add/task'
 
-  const taskLists = addTasks.map((task) => (
-    <li
-      key={task.id}
-      className={`${task.color} ${task.color + '-container'} ${styles.task}`}
-      draggable
-      onDragStart={(e) => e.dataTransfer.setData(MIMEType, JSON.stringify(task))}
-    >
-      {task.title}
-    </li>
-  ))
-
   return (
-    <section className={styles.container}>
-      <section className={styles.taskSec}>
-        <section className={styles.head}>
-          <p className={styles.headTitle}>
-            <span className={styles.symbol}>🗂️</span>
-            <span className={styles.title}>Task</span>
-          </p>
-          <Form addTasks={addTasks} setAddTasks={setAddTasks} colors={colors} />
-        </section>
-        <ul className={styles.tasks}>{taskLists}</ul>
-      </section>
-      <TrushCan MIMEType={MIMEType} lists={addTasks} setter={setAddTasks} confirm={confirm} />
-    </section>
+    <Panel
+      form={
+        <TitleColorForm
+          placeholder="タスクの名前"
+          colors={colors}
+          onAdd={(title, color) =>
+            setAddTasks([...addTasks, { id: crypto.randomUUID(), title, color }])
+          }
+        />
+      }
+      MIMEType={MIMEType}
+      lists={addTasks}
+      setter={setAddTasks}
+      confirm={confirm}
+    >
+      {addTasks.map((task) => (
+        <li key={task.id}>
+          <Part title={task.title} color={task.color} MIMEType={MIMEType} data={task} />
+        </li>
+      ))}
+    </Panel>
   )
 }

@@ -1,0 +1,25 @@
+.panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 16px 24px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 12px;
+}
+
+.parts {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 12px 10px;
+  min-height: 0;
+  padding-block: 4px 8px;
+  overflow: auto;
+}

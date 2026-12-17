@@ -1,5 +1,6 @@
 .section {
-  border-top: 1px solid var(--standard-border-color);
   display: flex;
-  height: 25%;
+  flex: none;
+  height: 196px;
+  border-top: 1px solid var(--line);
 }

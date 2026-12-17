@@ -11,6 +11,10 @@ export default defineConfig({
         '@renderer': resolve('src/renderer/src')
       }
     },
-    plugins: [react()]
+    plugins: [react()],
+    build: {
+      // 小さいフォントがdata:URLに変換されるとCSPでブロックされるため、常にファイルとして出力する
+      assetsInlineLimit: 0
+    }
   }
 })

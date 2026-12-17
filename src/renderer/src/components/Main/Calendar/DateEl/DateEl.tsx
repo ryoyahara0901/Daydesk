@@ -20,36 +20,39 @@ export const DateEl = ({
 
   const dateObj = new Date(year, month, date)
 
+  const isTrgtDate = dateObj.getTime() === trgtDate.getTime()
+  const counts = [
+    schdlLength > 0 && `予定${schdlLength}件`,
+    todoLength > 0 && `Todo${todoLength}件`
+  ].filter(Boolean)
+
   const className = [
-    styles.container,
+    styles.date,
     isToday && styles.isToday,
     isSun && styles.isSun,
     isSat && styles.isSat,
-    isThisMonth && styles.isThisMonth,
-    dateObj.getTime() === trgtDate.getTime() && styles.isTrgtDate
+    !isThisMonth && styles.isOtherMonth,
+    isTrgtDate && styles.isTrgtDate
   ]
     .filter(Boolean)
     .join(' ')
 
   return (
-    <li className={className} onClick={() => setTrgtDate(dateObj)}>
-      <section className={styles.content}>
-        <p className={styles.date}>{date}</p>
-        <section className={styles.counters}>
-          {todoLength > 0 && (
-            <p>
-              <span>✅</span>
-              <span>{todoLength}</span>
-            </p>
-          )}
-          {schdlLength > 0 && (
-            <p>
-              <span>🔔</span>
-              <span>{schdlLength}</span>
-            </p>
-          )}
-        </section>
-      </section>
+    <li>
+      <button
+        type="button"
+        className={className}
+        aria-label={[`${month + 1}月${date}日`, ...counts].join('、')}
+        aria-pressed={isTrgtDate}
+        title={counts.join('、')}
+        onClick={() => setTrgtDate(dateObj)}
+      >
+        {date}
+        <span className={styles.counts}>
+          {schdlLength > 0 && <span className={styles.schdlCount}>{schdlLength}</span>}
+          {todoLength > 0 && <span className={styles.todoCount}>{todoLength}</span>}
+        </span>
+      </button>
     </li>
   )
 }

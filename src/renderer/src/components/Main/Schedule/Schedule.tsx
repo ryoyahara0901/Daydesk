@@ -9,15 +9,20 @@ import type {
   ConfirmTexts
 } from '../../../types'
 import {
+  TODO_LIMIT,
   checkTimeConflict,
   convertTimeStrIntoDurationMin,
-  createDateFormatStr
+  createDateFormatStr,
+  createWeekdayStr
 } from '../../../util'
 import styles from './Schedule.module.css'
 import { SchdlForm } from '../SchdlForm/SchdlForm'
+import { Icon } from '../../common/Icon/Icon'
 import { ScheduleItem } from './ScheduleItem/ScheduleItem'
 
 interface Props {
+  /** 選択中の日付の列かどうか */
+  isSelected?: boolean
   trgtDate: Date
   trgtSchdls: DspSchdl[]
   dspTodos: DspTodo[]
@@ -29,11 +34,21 @@ interface Props {
 }
 
 export const Schedule = (props: Props): React.JSX.Element => {
-  const { trgtDate, trgtSchdls, dspTodos, setDspTodos, dspSchdls, setDspSchdls, colors, confirm } =
-    props
+  const {
+    isSelected,
+    trgtDate,
+    trgtSchdls,
+    dspTodos,
+    setDspTodos,
+    dspSchdls,
+    setDspSchdls,
+    colors,
+    confirm
+  } = props
 
   const [isSchdlAddable, setIsSchdlAddable] = useState(false)
   const [dropedData, setDropedData] = useState<AddSchedule | AddTask | null>(null)
+  const [isTaskDroped, setIsTaskDroped] = useState(false)
   const [todoError, setTodoError] = useState(false)
   const [conflictError, setConflictError] = useState(false)
 
@@ -61,12 +76,26 @@ export const Schedule = (props: Props): React.JSX.Element => {
       <ScheduleItem
         key={schedule.id}
         schedule={schedule}
+        colors={colors}
         dspSchdls={dspSchdls}
         setDspSchdls={setDspSchdls}
         confirm={confirm}
       />
     )
   })
+
+  // タスクのTodoは、予定の追加が確定してから登録する(キャンセル時に残さないため)
+  const addTodoOfTask = (): void => {
+    setDspTodos([
+      ...dspTodos,
+      {
+        id: crypto.randomUUID(),
+        date: createDateFormatStr(trgtDate),
+        title: dropedData!.title,
+        isComplete: false
+      }
+    ])
+  }
 
   const handleDropSchdl = async (e: React.DragEvent<HTMLElement>): Promise<void> => {
     setTodoError(false)
@@ -81,23 +110,14 @@ export const Schedule = (props: Props): React.JSX.Element => {
 
     if (kind === 'task') {
       const trgtTodos = dspTodos.filter((todo) => todo.date === createDateFormatStr(trgtDate))
-      if (trgtTodos.length >= 10) {
+      if (trgtTodos.length >= TODO_LIMIT) {
         setTodoError(true)
         return
       }
-
-      setDspTodos([
-        ...dspTodos,
-        {
-          id: crypto.randomUUID(),
-          date: createDateFormatStr(trgtDate),
-          title: data.title,
-          isComplete: false
-        }
-      ])
     }
     if (['schedule', 'task'].includes(kind)) {
       setDropedData(data)
+      setIsTaskDroped(kind === 'task')
       setIsSchdlAddable(true)
     }
     if (kind === 'template') {
@@ -135,7 +155,7 @@ export const Schedule = (props: Props): React.JSX.Element => {
         if (
           !(await confirm({
             title: '上書き',
-            sentence: `${createDateFormatStr(trgtDate)}のTo${'-'}Doリストを上書きしますか？`,
+            sentence: `${createDateFormatStr(trgtDate)}のTodoリストを上書きしますか？`,
             note: '(スケジュールは上書きされません。)'
           }))
         )
@@ -147,7 +167,7 @@ export const Schedule = (props: Props): React.JSX.Element => {
           !(await confirm({
             title: '上書き',
             sentence: `${createDateFormatStr(trgtDate)}のスケジュールを上書きしますか？`,
-            note: '(To-Doは上書きされません。)'
+            note: '(Todoは上書きされません。)'
           }))
         )
           return
@@ -170,21 +190,32 @@ export const Schedule = (props: Props): React.JSX.Element => {
 
   return (
     <section
-      className={styles.schedule}
+      className={`${styles.schedule} ${isSelected ? styles.selected : ''}`}
       onDragOver={(e) => e.preventDefault()}
       onDrop={handleDropSchdl}
     >
-      <section className={styles.header}>
-        <div className={styles.errors}>
-          {todoError && <p className="error">To-Do limit reached.</p>}
-          {conflictError && <p className="error">Conflict with other schedule.</p>}
-        </div>
-        <span className={styles.date}>{dateStr}</span>
-        <button onClick={handleClickAllDel} className={styles.allDelBtn}>
-          X
+      <header className={styles.header}>
+        <h2 className={styles.date}>
+          {dateStr}
+          <span>{createWeekdayStr(trgtDate)}</span>
+        </h2>
+        <button
+          type="button"
+          className="btnIcon"
+          aria-label={`${dateStr}の予定をすべて削除`}
+          title="すべて削除"
+          onClick={handleClickAllDel}
+        >
+          <Icon name="trash" />
         </button>
-      </section>
-      <ul className={`${styles.ul} ${styles.items}`}>{scheduleItems}</ul>
+      </header>
+      {todoError && <p className="error">Todoは1日{TODO_LIMIT}件までです。</p>}
+      {conflictError && <p className="error">前日から続く予定と時間が重なっています。</p>}
+      {scheduleItems.length === 0 ? (
+        <p className={styles.empty}>予定はありません</p>
+      ) : (
+        <ul className={styles.items}>{scheduleItems}</ul>
+      )}
       {isSchdlAddable && (
         <SchdlForm
           trgtDate={trgtDate}
@@ -193,6 +224,7 @@ export const Schedule = (props: Props): React.JSX.Element => {
           colors={colors}
           dspSchdls={dspSchdls}
           setDspSchdls={setDspSchdls}
+          onAdded={isTaskDroped ? addTodoOfTask : undefined}
         />
       )}
     </section>

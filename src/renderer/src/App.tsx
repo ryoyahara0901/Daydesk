@@ -87,7 +87,6 @@ function App(): React.JSX.Element {
         setDspTodos={setDspTodos}
         dspSchdls={dspSchdls}
         setDspSchdls={setDspSchdls}
-        isAddOpen={isAddOpen}
         colors={colors}
         memos={memos}
         setMemos={setMemos}

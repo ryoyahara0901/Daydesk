@@ -15,19 +15,17 @@ export function Confirm(props: Props): React.JSX.Element {
     <>
       <div className={`mask ${styles.mask}`}></div>
       <div className={`form ${styles.container}`}>
-        <section className={styles.sentences}>
-          <p className={styles.title}>{title}</p>
-          <p>{sentence}</p>
-          <p className={styles.note}>{note}</p>
-        </section>
-        <section className={styles.btns}>
-          <button className={styles.ok} onClick={onOk}>
+        <h2 className={styles.title}>{title}</h2>
+        <p>{sentence}</p>
+        {note && <p className={styles.note}>{note}</p>}
+        <footer className={styles.btns}>
+          <button type="button" className="btn" onClick={onCancel}>
+            キャンセル
+          </button>
+          <button type="button" className="btn btnPrimary" onClick={onOk}>
             OK
           </button>
-          <button className={styles.cancel} onClick={onCancel}>
-            Cancel
-          </button>
-        </section>
+        </footer>
       </div>
     </>
   )

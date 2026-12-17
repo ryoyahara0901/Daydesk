@@ -1,5 +1,5 @@
 import type { AddTemplateSchdl, ConfirmTexts } from '../../../../../../../../types'
-import styles from './ScheduleItem.module.css'
+import { EventCard } from '../../../../../../../common/EventCard/EventCard'
 
 interface Props {
   schdl: AddTemplateSchdl
@@ -26,25 +26,15 @@ export const ScheduleItem = (props: Props): React.JSX.Element => {
   }
 
   return (
-    <li
-      key={schdl.id}
-      className={`${styles.item} ${schdl.color} ${schdl.color + '-container'}`}
-      onClick={handleDelSchdl}
-    >
-      <p className={styles.time}>
-        <span>🕐</span>
-        <span>{schdl.startAt}</span>
-        <span>~</span>
-        <span>{schdl.endAt}</span>
-      </p>
-      <p className={styles.title}>
-        <span>✏️</span>
-        <span>{schdl.title}</span>
-      </p>
-      <p className={styles.note}>
-        <span>📝</span>
-        <span className={styles.noteContent}>{schdl.note}</span>
-      </p>
+    <li title="クリックで削除">
+      <EventCard
+        title={schdl.title}
+        note={schdl.note}
+        color={schdl.color}
+        startAt={schdl.startAt}
+        endAt={schdl.endAt}
+        onClick={handleDelSchdl}
+      />
     </li>
   )
 }

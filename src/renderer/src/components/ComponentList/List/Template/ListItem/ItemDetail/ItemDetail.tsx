@@ -1,4 +1,6 @@
 import type { AddTemplate } from '../../../../../../types'
+import { EventCard } from '../../../../../common/EventCard/EventCard'
+import { Icon } from '../../../../../common/Icon/Icon'
 import styles from './ItemDetail.module.css'
 
 interface Props {
@@ -11,39 +13,6 @@ interface Props {
 export const ItemDetail = (props: Props): React.JSX.Element => {
   const { template, setCanShowDetails, setModifiedTemplate, setIsTemplateAddable } = props
 
-  const schdlItems = template.schdl.map((addSchdl) => {
-    return (
-      <li
-        key={addSchdl.id}
-        className={`${styles.item} ${addSchdl.color} ${addSchdl.color + '-container'}`}
-      >
-        <p className={styles.time}>
-          <span>🕐</span>
-          <span>{addSchdl.startAt}</span>
-          <span>~</span>
-          <span>{addSchdl.endAt}</span>
-        </p>
-        <p className={styles.title}>
-          <span>✏️</span>
-          <span>{addSchdl.title}</span>
-        </p>
-        <p className={styles.note}>
-          <span>📝</span>
-          <span className={styles.noteContent}>{addSchdl.note}</span>
-        </p>
-      </li>
-    )
-  })
-
-  const todos = template.todo.map((todo) => {
-    return (
-      <li key={todo.id} className={styles.todo}>
-        <span>✅</span>
-        <span>{todo.title}</span>
-      </li>
-    )
-  })
-
   const handleClickModify = (): void => {
     setModifiedTemplate(template)
     setCanShowDetails(false)
@@ -53,32 +22,47 @@ export const ItemDetail = (props: Props): React.JSX.Element => {
   return (
     <>
       <div className="mask" onClick={() => setCanShowDetails(false)}></div>
-      <div className="form">
-        <section className={styles.container}>
-          <p className={styles.detailTitle}>
-            <span>📋 </span>
-            <span>{template.title}</span>
-          </p>
-          <div className={styles.content}>
-            <div className={styles.schdl}>
-              <ul className={`${styles.items}`}>
-                {schdlItems.length === 0 ? (
-                  <li className={styles.nothing}>No Schedule...</li>
-                ) : (
-                  schdlItems
-                )}
-              </ul>
-            </div>
-            <ul className={styles.todos}>
-              {todos.length === 0 ? <li className={styles.nothing}>No To-Do...</li> : todos}
+      <div className={`form ${styles.container}`}>
+        <h2 className={styles.title}>{template.title}</h2>
+        <div className={styles.content}>
+          <section>
+            <h3>予定</h3>
+            {template.schdl.length === 0 && <p className={styles.nothing}>予定はありません</p>}
+            <ul>
+              {template.schdl.map((schdl) => (
+                <li key={schdl.id}>
+                  <EventCard
+                    title={schdl.title}
+                    note={schdl.note}
+                    color={schdl.color}
+                    startAt={schdl.startAt}
+                    endAt={schdl.endAt}
+                  />
+                </li>
+              ))}
             </ul>
-          </div>
-          <div className={styles.btns}>
-            <button className={styles.modifyBtn} onClick={handleClickModify}>
-              Modify
-            </button>
-          </div>
-        </section>
+          </section>
+          <section>
+            <h3>Todo</h3>
+            {template.todo.length === 0 && <p className={styles.nothing}>Todoはありません</p>}
+            <ul>
+              {template.todo.map((todo) => (
+                <li key={todo.id} className={styles.todo}>
+                  {todo.title}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+        <footer className={styles.footer}>
+          <button type="button" className="btn" onClick={() => setCanShowDetails(false)}>
+            閉じる
+          </button>
+          <button type="button" className="btn btnPrimary" onClick={handleClickModify}>
+            <Icon name="pen" />
+            編集
+          </button>
+        </footer>
       </div>
     </>
   )

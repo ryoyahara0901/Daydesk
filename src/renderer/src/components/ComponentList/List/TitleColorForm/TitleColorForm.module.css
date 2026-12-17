@@ -1,0 +1,52 @@
+.form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form > input {
+  width: 200px;
+}
+
+.color {
+  position: relative;
+}
+
+.colorBtn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+
+  &:hover {
+    background: var(--surface-active);
+  }
+
+  & > span {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--c);
+  }
+}
+
+.clearMask {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+.popup {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  width: 198px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-raised);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.4);
+  z-index: 2;
+}

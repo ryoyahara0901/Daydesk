@@ -1,67 +1,21 @@
 .container {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  gap: 14px;
+  width: min(520px, 100% - 48px);
 }
 
-.dateTime {
-  font-size: 2rem;
-  font-weight: bold;
+.field {
   display: flex;
   flex-direction: column;
+  gap: 6px;
 }
 
-.texts {
-  padding: 0 16px;
+.footer {
   display: flex;
-  flex-direction: column;
-  flex: 1;
+  gap: 8px;
 }
 
-.texts > li {
-  display: flex;
-  margin-top: 16px;
-}
-
-.textsTitle {
-  width: 150px;
-  font-size: 1rem;
-  font-weight: bold;
-}
-
-.content {
-  flex: 1;
-  font-size: 1rem;
-  padding: 0 16px;
-}
-
-.textarea {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  height: 100px;
-  color: var(--standard-font-color);
-}
-
-.textarea::-webkit-scrollbar {
-  width: 0;
-  height: 0;
-}
-
-.texts > li.btns {
-  display: flex;
-  gap: 12px;
-  margin-top: auto;
-}
-
-.saveBtn {
-  padding: 6px 12px;
-  border-radius: 8px;
-  text-align: center;
-  margin-left: auto;
-}
-
-.delBtn {
-  padding: 6px 12px;
-  border-radius: 8px;
-  text-align: center;
+.footer > :first-child {
+  margin-right: auto;
 }

@@ -1,0 +1,36 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+
+button.card {
+  --tint: var(--c);
+}
+
+/* 押せないカードは厚みを付けない */
+div.card {
+  background: color-mix(in srgb, var(--c) 21%, var(--bg));
+}
+
+.time {
+  font-size: var(--text-s);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-text, var(--c));
+}
+
+.title {
+  font-size: var(--text-l);
+  font-weight: 700;
+}
+
+.note {
+  font-size: var(--text-s);
+  color: color-mix(in srgb, var(--ink) 80%, var(--c));
+  white-space: pre-wrap;
+}

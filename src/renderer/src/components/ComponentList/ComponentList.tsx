@@ -19,35 +19,35 @@ export const ComponentList = ({ colors, confirm }: Props): React.JSX.Element => 
     {
       id: crypto.randomUUID(),
       name: 'mode-btn',
-      textContent: '✅To-Do',
+      textContent: 'Todo',
       value: modeValue.todo,
       isChecked: true
     },
     {
       id: crypto.randomUUID(),
       name: 'mode-btn',
-      textContent: '🔔Schedule',
+      textContent: '予定',
       value: modeValue.schedule,
       isChecked: false
     },
     {
       id: crypto.randomUUID(),
       name: 'mode-btn',
-      textContent: '🗂️Task',
+      textContent: 'タスク',
       value: modeValue.task,
       isChecked: false
     },
     {
       id: crypto.randomUUID(),
       name: 'mode-btn',
-      textContent: '📋Template',
+      textContent: 'テンプレート',
       value: modeValue.template,
       isChecked: false
     }
   ])
 
   return (
-    <section className={styles.section}>
+    <section className={styles.section} aria-label="部品一覧">
       <Mode
         modes={modes}
         setModes={setModes}

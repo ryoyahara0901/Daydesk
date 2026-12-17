@@ -1,23 +1,35 @@
 .mode > label {
-  width: 80%;
   display: flex;
-  border-radius: 8px;
-  overflow: hidden;
-  margin: 0 auto;
-  padding: 0 8px 2px 0;
-  transition: background 0.3s;
+  position: relative;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius);
+  color: var(--ink-mute);
   cursor: pointer;
+  transition: background 0.2s;
 
   &:hover {
-    background: var(--gray-background-color);
+    background: var(--surface);
+  }
+
+  &:has(input:checked) {
+    background: var(--surface-active);
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  &:has(input:focus-visible) {
+    outline: 2px solid var(--accent);
   }
 }
-.mode > label > .textContent {
-  display: block;
-  padding: 2px 0 0;
+
+.mode input {
+  position: absolute;
+  opacity: 0;
 }
 
-.mode > label > .counter {
-  margin-left: auto;
-  padding-top: 2px;
+.counter {
+  font-variant-numeric: tabular-nums;
 }

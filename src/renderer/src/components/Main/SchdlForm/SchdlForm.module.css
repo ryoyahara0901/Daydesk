@@ -1,32 +1,26 @@
 .layout {
   display: flex;
   flex-direction: column;
+  gap: 18px;
 }
 
-.date {
-  font-weight: bold;
-  font-size: 2rem;
+.title {
+  font-size: 20px;
+  font-weight: 700;
 }
 
-.inputs {
-  flex: 1;
+.field {
   display: flex;
   flex-direction: column;
-  margin-top: 16px;
+  gap: 6px;
 }
 
-.inputs > div + div {
-  margin-top: 8px;
-}
-
-.option {
-  margin-top: auto;
+.footer {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
 }
 
-.addBtn {
-  padding: 6px 12px;
-  border-radius: 8px;
-  margin-left: auto;
+.errors {
+  flex: 1;
 }

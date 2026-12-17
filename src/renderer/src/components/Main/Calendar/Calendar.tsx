@@ -5,6 +5,7 @@ import {
   createDateFormatStr
 } from '../../../util'
 import styles from './Calendar.module.css'
+import { Icon } from '../../common/Icon/Icon'
 import { DateEl } from './DateEl/DateEl'
 import type { DspTodo, DspSchdl } from '../../../types'
 
@@ -25,8 +26,6 @@ export const Calendar = (props: Props): React.JSX.Element => {
     ...createThisMonthDates(trgtMon),
     ...createNextMonthDates(trgtMon)
   ]
-
-  const yearMonStr = `${trgtMon.getFullYear()}/${String(trgtMon.getMonth() + 1).padStart(2, '0')}`
 
   const handlePrev = (): void => {
     const newMonth = new Date(trgtMon.getFullYear(), trgtMon.getMonth() - 1)
@@ -56,24 +55,26 @@ export const Calendar = (props: Props): React.JSX.Element => {
   })
 
   return (
-    <section className={styles.cal}>
-      <section className={styles.calHead}>
-        <button className={styles.calPrev} onClick={handlePrev}>
-          &lt;
+    <section aria-label="カレンダー">
+      <header className={styles.head}>
+        <h2 className={styles.yearMonth}>
+          {trgtMon.getFullYear()}年{trgtMon.getMonth() + 1}月
+        </h2>
+        <button type="button" className="btnIcon" aria-label="前の月" onClick={handlePrev}>
+          <Icon name="left" />
         </button>
-        <p className={styles.calYearmonth}>{yearMonStr}</p>
-        <button className={styles.calNext} onClick={handleNext}>
-          &gt;
+        <button type="button" className="btnIcon" aria-label="次の月" onClick={handleNext}>
+          <Icon name="right" />
         </button>
-      </section>
-      <ul className={styles.calBody}>
-        <li className={styles.day}>Sun</li>
-        <li className={styles.day}>Mon</li>
-        <li className={styles.day}>Tue</li>
-        <li className={styles.day}>Wed</li>
-        <li className={styles.day}>Thu</li>
-        <li className={styles.day}>Fri</li>
-        <li className={styles.day}>Sat</li>
+      </header>
+      <ul className={styles.grid}>
+        <li className={styles.sun}>日</li>
+        <li>月</li>
+        <li>火</li>
+        <li>水</li>
+        <li>木</li>
+        <li>金</li>
+        <li className={styles.sat}>土</li>
         {dates}
       </ul>
     </section>

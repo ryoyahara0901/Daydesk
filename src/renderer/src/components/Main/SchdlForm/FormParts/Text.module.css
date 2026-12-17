@@ -1,21 +1,9 @@
 .label {
   display: flex;
-  margin-top: 8px;
-}
-
-.label input[type='text'],
-.label textarea {
-  flex: 2;
-  padding: 0 8px;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .label textarea {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  height: 60px;
-}
-
-.label textarea::-webkit-scrollbar {
-  width: 0;
-  height: 0;
+  height: 72px;
 }

@@ -1,65 +1,90 @@
-/* common */
-
 :root {
-  --button-color: #0d6efd;
-  --button-box-shadow-size: 2px;
-  --semi-button-color: #1de185;
-  --gray-background-color: #eaeaea;
-  /* 基本的に黒を使うところに適用 */
-  --standard-black: #555;
-  /* ボーダーを使うところに適用 */
-  --standard-border-color: #ccc;
-  --standard-font-size: 0.8rem;
-  --small-font-size: 0.6rem;
-  --container-box-shadow-size: 2px;
+  color-scheme: dark;
 
-  /* 色 */
-  --red: #ff3232;
-  --blue: #1919ff;
-  --green: #28c76f;
-  --yellow: #e9ff3f;
-  --pink: #fcadba;
-  --skyblue: #6ec4e6;
-  --purple: #800080;
-  --orange: #ffa500;
-  --brown: #8b4513;
-  --gray: #9e9e9e;
+  /* 面 (下から上へ重なる順) */
+  --bg: #12211d;
+  --surface: #1c2f29;
+  --surface-raised: #233a32;
+  --surface-active: #2c463d;
+  --line: #2d443c;
+
+  /* 文字 */
+  --ink: #eaf1ec;
+  --ink-mute: #9db3a8;
+
+  /* 強調 */
+  --accent: #ff9f8c;
+  --accent-ink: #2b0f09;
+  --danger: #ff9a94;
+
+  /* 予定・部品の色 */
+  --red: #ff7f78;
+  --blue: #4f7dff;
+  --blue-text: #8fb0ff; /* 濃い青は小さい文字だと読みにくいため、文字には明るい青を使う */
+  --green: #7fd6a0;
+  --yellow: #ece07a;
+  --pink: #ffa3c4;
+  --skyblue: #84d3ee;
+  --purple: #cda4f2;
+  --orange: #ffb668;
+  --brown: #d9a987;
+  --gray: #b3bdb8;
+
+  /* 予定とTodoを見分ける色。カレンダーの件数と表示の切り替えボタンで共通 */
+  --kind-schedule: var(--skyblue);
+  --kind-todo: var(--yellow);
+
+  /* 文字サイズ */
+  --text-s: 13px;
+  --text-m: 14px;
+  --text-l: 16px;
+  --text-xl: 18px;
+
+  /* 角丸 */
+  --radius: 10px;
+  --radius-l: 16px;
 }
 
 @keyframes formFadeIn {
-  0% {
+  from {
     opacity: 0;
-    transform: translateY(-50px);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateY(0);
+    transform: translateY(-12px);
   }
 }
 
 * {
   user-select: none;
   box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-active) transparent;
 }
 
-html {
+html,
+body {
   height: 100%;
+  background: var(--bg);
 }
 
 body {
   margin: 0;
-  height: 100%;
-  /* 全体の文字を少し薄める */
-  color: var(--standard-black);
-  font-size: var(--standard-font-size);
+  color: var(--ink);
+  font-family: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+  font-size: var(--text-m);
+  line-height: 1.5;
 }
 
 #root {
-  /* index.htmlの#rootにもheight100%を指定 */
   height: 100%;
+  /* 拡大表示などで領域が足りないときは、潰さずにスクロールさせる。
+     ウィンドウの最小サイズ(main/index.ts)から枠の分を引いた値 */
+  min-width: 880px;
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
 }
 
+h1,
+h2,
 p {
   margin: 0;
 }
@@ -70,180 +95,211 @@ ul {
   list-style: none;
 }
 
-/* buttonに固有のスタイルをあらかじめつけておく */
 button {
-  all: unset;
-  background: var(--button-color);
-  color: #fff;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
   cursor: pointer;
-  transition: opacity 0.3s;
-  &:hover {
-    opacity: 0.7;
-  }
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+input[type='text'],
+input[type='date'],
+textarea {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-l);
+}
+
+input[type='text'],
+input[type='date'] {
+  height: 40px;
+  padding: 0 12px;
 }
 
 textarea {
-  font-family: Arial, Helvetica, sans-serif;
+  padding: 10px 12px;
+  resize: none;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ボタン */
+.btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius);
+  background: var(--surface-active);
+  font-weight: 700;
+  white-space: nowrap;
+
+  &:hover {
+    background: color-mix(in srgb, var(--surface-active) 85%, var(--ink));
+  }
+
+  &:disabled {
+    background: var(--surface);
+    color: var(--ink-mute);
+    cursor: default;
+  }
+}
+
+.btnPrimary:not(:disabled) {
+  background: var(--accent);
+  color: var(--accent-ink);
+
+  &:hover {
+    background: color-mix(in srgb, var(--accent) 85%, white);
+  }
+}
+
+.btnIcon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius);
+  color: var(--ink-mute);
+
+  &:hover {
+    background: var(--surface-active);
+    color: var(--ink);
+  }
+}
+
+/* 押せる・つかめる要素。厚みを付け、ホバーで浮き、押すと沈む。--tintに基調の色を渡す */
+.raised {
+  --face: color-mix(in srgb, var(--tint) 21%, var(--bg));
+  --edge: color-mix(in srgb, var(--tint) 42%, var(--bg));
+
+  position: relative;
+  border: 1px solid var(--edge);
+  background: var(--face);
+  box-shadow: 0 3px 0 var(--edge);
+  cursor: pointer;
+  transition:
+    transform 0.12s ease-out,
+    box-shadow 0.12s ease-out,
+    background 0.12s,
+    border-color 0.12s;
+
+  /* 浮き沈みしてもホバー判定が途切れないよう、動く範囲まで判定を広げる */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -4px 0 -6px;
+  }
+
+  &:hover {
+    --face: color-mix(in srgb, var(--tint) 34%, var(--bg));
+    --edge: color-mix(in srgb, var(--tint) 70%, var(--bg));
+
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--edge);
+  }
+
+  &:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 var(--edge);
+  }
+}
+
+/* ダイアログ */
 .mask {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  bottom: 0;
-  background: #666;
-  opacity: 0.5;
+  position: fixed;
+  inset: 0;
+  background: #07100d;
+  opacity: 0.7;
   z-index: 100;
 }
 
 .form {
-  animation-name: formFadeIn;
-  animation-duration: .3s;
-  animation-fill-mode: forwards;
-  position: absolute;
-  top: 10%;
-  right: 10%;
-  left: 10%;
-  bottom: 10%;
-  background: #fff;
-  border-radius: 16px;
-  overflow: hidden;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(640px, 100% - 48px);
+  height: fit-content;
+  max-height: calc(100% - 48px);
+  overflow: auto;
   padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  animation: formFadeIn 0.2s ease-out;
   z-index: 101;
 }
 
 .error {
-  font-size: 0.6rem;
-  color: var(--red);
-  opacity: 1;
+  font-size: var(--text-s);
+  color: var(--danger);
 }
 
-/* 色クラス（各コンポーネントのカラー表示に共通利用） */
+.formTitle {
+  font-weight: 700;
+}
+
+.requiredAlert::after {
+  content: '必須';
+  margin-left: 8px;
+  font-size: var(--text-s);
+  font-weight: 500;
+  color: var(--accent);
+}
+
+/* 保存データのcolorと同じ名前のクラス。--cを設定し、塗り方は各コンポーネントで決める */
 .red {
-  background: var(--red);
-  color: #fff;
+  --c: var(--red);
 }
 .blue {
-  background: var(--blue);
-  color: #fff;
+  --c: var(--blue);
+  --c-text: var(--blue-text);
 }
 .green {
-  background: var(--green);
-  color: #000;
+  --c: var(--green);
 }
 .yellow {
-  background: var(--yellow);
-  color: #000;
+  --c: var(--yellow);
 }
 .pink {
-  background: var(--pink);
-  color: #000;
+  --c: var(--pink);
 }
 .skyblue {
-  background: var(--skyblue);
-  color: #000;
+  --c: var(--skyblue);
 }
 .purple {
-  background: var(--purple);
-  color: #fff;
+  --c: var(--purple);
 }
 .orange {
-  background: var(--orange);
-  color: #000;
+  --c: var(--orange);
 }
 .brown {
-  background: var(--brown);
-  color: #fff;
+  --c: var(--brown);
 }
 .gray {
-  background: var(--gray);
-  color: #fff;
+  --c: var(--gray);
 }
 
-/* 色containerクラス（各色の80%暗い色を影として立体感を演出） */
-.red-container {
-  box-shadow: 0 var(--container-box-shadow-size) 0 rgb(204, 40, 40);
-  &:active {
-    transform: translateY(var(--container-box-shadow-size));
-    box-shadow: none;
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
   }
-}
-.blue-container {
-  box-shadow: 0 var(--container-box-shadow-size) 0 rgb(20, 20, 204);
-  &:active {
-    transform: translateY(var(--container-box-shadow-size));
-    box-shadow: none;
-  }
-}
-.green-container {
-  box-shadow: 0 var(--container-box-shadow-size) 0 rgb(32, 159, 89);
-  &:active {
-    transform: translateY(var(--container-box-shadow-size));
-    box-shadow: none;
-  }
-}
-.yellow-container {
-  box-shadow: 0 var(--container-box-shadow-size) 0 rgb(186, 204, 50);
-  &:active {
-    transform: translateY(var(--container-box-shadow-size));
-    box-shadow: none;
-  }
-}
-.pink-container {
-  box-shadow: 0 var(--container-box-shadow-size) 0 rgb(202, 138, 149);
-  &:active {
-    transform: translateY(var(--container-box-shadow-size));
-    box-shadow: none;
-  }
-}
-.skyblue-container {
-  box-shadow: 0 var(--container-box-shadow-size) 0 rgb(88, 157, 184);
-  &:active {
-    transform: translateY(var(--container-box-shadow-size));
-    box-shadow: none;
-  }
-}
-.purple-container {
-  box-shadow: 0 var(--container-box-shadow-size) 0 rgb(102, 0, 102);
-  &:active {
-    transform: translateY(var(--container-box-shadow-size));
-    box-shadow: none;
-  }
-}
-.orange-container {
-  box-shadow: 0 var(--container-box-shadow-size) 0 rgb(204, 132, 0);
-  &:active {
-    transform: translateY(var(--container-box-shadow-size));
-    box-shadow: none;
-  }
-}
-.brown-container {
-  box-shadow: 0 var(--container-box-shadow-size) 0 rgb(111, 55, 15);
-  &:active {
-    transform: translateY(var(--container-box-shadow-size));
-    box-shadow: none;
-  }
-}
-.gray-container {
-  box-shadow: 0 var(--container-box-shadow-size) 0 rgb(126, 126, 126);
-  &:active {
-    transform: translateY(var(--container-box-shadow-size));
-    box-shadow: none;
-  }
-}
-
-/* フォームのフィールドタイトル */
-.formTitle {
-  font-weight: bold;
-  font-size: 1rem;
-  padding: 2px 8px;
-  flex: 1;
-}
-
-/* 必須項目マーカー */
-.requiredAlert::after {
-  font-size: 0.6rem;
-  content: ' (required)';
-  color: red;
 }

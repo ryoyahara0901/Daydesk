@@ -1,46 +1,17 @@
-.addList {
-  flex: 1;
+.settings {
   display: flex;
   flex-direction: column;
-  border-left: 1px solid var(--standard-border-color);
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+
+  & > textarea {
+    height: 60px;
+    background: var(--surface);
+    font-size: var(--text-m);
+  }
 }
 
-.noteSec {
-  height: 100px;
-  display: flex;
-  margin-top: 12px;
-}
-
-.noteSec > .empty {
-  width: 120px;
-}
-
-.noteSec > .note {
-  flex: 1;
-  padding: 0 16px;
-  border-top: 1px solid var(--standard-border-color);
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.noteSec > .note > p {
-  position: absolute;
-  top: -12px;
-  background: #fff;
-  padding: 0 4px;
-  font-weight: bold;
-}
-
-.noteSec > .note > textarea {
-  flex: 1;
-  padding: 2px 8px;
-  color: var(--standard-font-color);
-  font-size: 0.7rem;
-  height: 80px;
-}
-
-.note > textarea::-webkit-scrollbar {
-  width: 0;
-  height: 0;
+.hint {
+  color: var(--ink-mute);
 }
