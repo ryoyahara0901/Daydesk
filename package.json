@@ -1,7 +1,8 @@
 {
-  "name": "task-holder",
-  "version": "1.2.2",
-  "description": "An Electron application with React and TypeScript",
+  "name": "daydesk",
+  "productName": "Daydesk",
+  "version": "1.0.0",
+  "description": "予定とTodoを部品から組み立てるデスクトップアプリ",
   "main": "./out/main/index.js",
   "author": "example.com",
   "homepage": "https://electron-vite.org",

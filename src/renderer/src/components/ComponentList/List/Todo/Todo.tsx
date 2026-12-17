@@ -21,6 +21,7 @@ export const Todo = ({ addTodos, setAddTodos, confirm }: Props): React.JSX.Eleme
         />
       }
       MIMEType={MIMEType}
+      emptyText="部品を追加しましょう！"
       lists={addTodos}
       setter={setAddTodos}
       confirm={confirm}

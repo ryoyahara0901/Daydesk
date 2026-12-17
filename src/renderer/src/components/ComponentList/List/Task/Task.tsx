@@ -25,6 +25,7 @@ export const Task = ({ addTasks, setAddTasks, colors, confirm }: Props): React.J
         />
       }
       MIMEType={MIMEType}
+      emptyText="よく使うタスクを登録しましょう！"
       lists={addTasks}
       setter={setAddTasks}
       confirm={confirm}

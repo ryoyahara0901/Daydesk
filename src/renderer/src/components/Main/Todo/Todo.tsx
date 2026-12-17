@@ -268,7 +268,7 @@ export const Todo = (props: Props): React.JSX.Element => {
           onClick={handleCheckedDelBtn}
         >
           <Icon name="check" />
-          すべて完了
+          完了を片付ける
         </button>
         <button
           type="button"
@@ -284,6 +284,7 @@ export const Todo = (props: Props): React.JSX.Element => {
       {straddleSchdlConflictError && (
         <p className="error">前日から続く予定と時間が重なっています。</p>
       )}
+      {trgtDspTodos.length === 0 && <p className="empty">Todoはありません</p>}
       <ul className={styles.todos}>{todoItems}</ul>
       {isSchdlAddable && (
         <SchdlForm

@@ -64,7 +64,7 @@ function createWindow(): void {
 // watchWindowShortcuts(window) -> 下記コメント通りの設定反映
 // ipcMain.on('ping') -> rendererとmainをつなぐ特殊なもの。renderer側でwindow.electron.ipcRederer.send('ping')でmain側の中の処理が発火。
 app.whenReady().then(() => {
-  electronApp.setAppUserModelId('com.tq1mq1-0901.taskholder')
+  electronApp.setAppUserModelId('com.tq1mq1-0901.daydesk')
 
   app.on('browser-window-created', (_, window) => {
     // Default open or close DevTools by F12 in development

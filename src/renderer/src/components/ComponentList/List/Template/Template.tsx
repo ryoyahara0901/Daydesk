@@ -47,6 +47,7 @@ export const Template = (props: Props): React.JSX.Element => {
           </button>
         }
         MIMEType={MIMEType}
+        emptyText="一日の型を作っておきましょう！"
         lists={addTemplates}
         setter={setAddTemplates}
         confirm={confirm}

@@ -30,6 +30,7 @@ export const Schedule = ({
         />
       }
       MIMEType={MIMEType}
+      emptyText="部品を追加しましょう！"
       lists={addSchedules}
       setter={setAddSchedules}
       confirm={confirm}

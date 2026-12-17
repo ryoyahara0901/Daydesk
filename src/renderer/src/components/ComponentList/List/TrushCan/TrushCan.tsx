@@ -35,7 +35,7 @@ export const TrushCan = <T extends AddAny>(props: Props<T>): React.JSX.Element =
       onDrop={handleDropTrashCan}
     >
       <Icon name="trash" />
-      ここにドロップ
+      ドロップで削除
     </div>
   )
 }

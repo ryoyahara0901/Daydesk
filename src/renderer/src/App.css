@@ -303,3 +303,8 @@ textarea {
     transition: none !important;
   }
 }
+
+/* 一覧が空のときの短い文 */
+.empty {
+  color: var(--ink-mute);
+}

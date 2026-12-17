@@ -1,4 +1,4 @@
-# task-holder-electron
+# Daydesk
 
 An Electron application with React and TypeScript
 
