@@ -36,5 +36,5 @@ npmRebuild: false
 publish:
   provider: github
   owner: ryoyahara0901
-  repo: task-holder
+  repo: Daydesk
   releaseType: release
